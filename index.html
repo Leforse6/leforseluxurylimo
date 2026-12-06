@@ -2029,6 +2029,165 @@ footer {
   </div>
 </section>
 
+<!-- COVERAGE MAP AND LIVE TRAFFIC -->
+<section id="coverage-map" class="cmap" aria-labelledby="cmap-title">
+<style>
+  .cmap { padding: 72px 16px; background: var(--bg); color: var(--text); }
+  .cmap * { box-sizing: border-box; }
+  .cmap-inner { max-width: 1160px; margin: 0 auto; }
+  .cmap-label { font-family: var(--font-head); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0; }
+  .cmap-h { font-family: var(--font-head); font-size: clamp(30px, 4.4vw, 56px); line-height: 1.05; margin: 10px 0 14px; color: var(--primary); letter-spacing: -.01em; }
+  .cmap-lead { font-family: var(--font-body); font-size: clamp(16px, 1.4vw, 20px); line-height: 1.5; max-width: 640px; margin: 0 0 32px; }
+  .cmap-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: start; }
+  .cmap-box { background: var(--primary); border-radius: 6px; overflow: hidden; position: relative; }
+  .cmap-box svg { display: block; width: 100%; height: auto; }
+  .cmap-tag { position: absolute; left: 14px; bottom: 12px; font-family: var(--font-head); font-size: 11px; color: rgba(240,230,210,.6); letter-spacing: .08em; text-transform: uppercase; }
+  .cmap-water { fill: none; stroke: #2c5079; stroke-linecap: round; stroke-linejoin: round; }
+  .cmap-route { fill: none; stroke: rgba(201,166,83,.55); stroke-width: 2; stroke-dasharray: 4 6; }
+  .cmap-node .ring { fill: none; stroke: var(--secondary); stroke-width: 1.5; opacity: .9; }
+  .cmap-node .core { fill: var(--secondary); }
+  .cmap-node.hub .core { fill: #f0e6d2; }
+  .cmap-node text { font-family: var(--font-head); font-size: 17px; fill: #f0e6d2; font-weight: 600; }
+  .cmap-node text.sub { font-size: 14px; font-weight: 400; fill: rgba(240,230,210,.75); }
+  .cmap-car { fill: #f0e6d2; }
+  .cmap-pulse { fill: none; stroke: var(--secondary); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: cmapPulse 2.6s ease-out infinite; }
+  @keyframes cmapPulse { from { transform: scale(1); opacity: .8; } to { transform: scale(3.2); opacity: 0; } }
+  .cmap-prices { background: #fff9ee; border: 1px solid rgba(30,58,95,.15); border-radius: 6px; padding: 22px 22px 18px; }
+  .cmap-prices h3 { font-family: var(--font-head); font-size: 15px; margin: 0 0 4px; color: var(--primary); }
+  .cmap-small { font-family: var(--font-body); font-size: 14px; color: #5a4a3a; margin: 0 0 14px; line-height: 1.5; }
+  .cmap-prices table { width: 100%; border-collapse: collapse; font-family: var(--font-head); font-size: 14px; }
+  .cmap-prices th { text-align: left; font-weight: 500; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #7a6a58; padding: 0 0 8px; }
+  .cmap-prices .r { text-align: right; }
+  .cmap-prices td { padding: 9px 0; border-top: 1px solid rgba(30,58,95,.12); }
+  .cmap-prices td.place { font-weight: 600; color: var(--primary); }
+  .cmap-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .cmap-btn { font-family: var(--font-head); font-weight: 600; font-size: 14px; text-decoration: none; padding: 12px 16px; border-radius: 4px; }
+  .cmap-btn.gold { background: var(--secondary); color: var(--text); }
+  .cmap-btn.line { border: 1.5px solid var(--primary); color: var(--primary); }
+  .cmap-traffic { margin-top: 72px; }
+  .cmap-frame { position: relative; border-radius: 6px; overflow: hidden; border: 1px solid rgba(30,58,95,.2); background: #dfe5ec; aspect-ratio: 16 / 9; }
+  .cmap-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .cmap-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; font-family: var(--font-head); color: var(--primary); font-size: 14px; }
+  @media (max-width: 860px) {
+    .cmap-grid { grid-template-columns: 1fr; }
+    .cmap-node text { font-size: 24px; } .cmap-node text.sub { font-size: 19px; }
+    .cmap-tag { position: static; display: block; padding: 0 14px 12px; }
+    .cmap-frame { aspect-ratio: 4 / 5; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cmap-pulse { animation: none; opacity: 0; } }
+</style>
+<div class="cmap-inner">
+  <p class="cmap-label">Where we drive</p>
+  <h2 class="cmap-h" id="cmap-title">New York, New Jersey and Connecticut. Day or night.</h2>
+  <p class="cmap-lead">Every major airport and private jet terminal in the Tri-State area, plus Westchester, Long Island and Fairfield County. Executive SUVs, sedans and Sprinters, 24/7.</p>
+
+  <div class="cmap-grid">
+    <div class="cmap-box">
+      <svg id="cmap-svg" viewBox="0 0 800 640" role="img" aria-label="Map of the Tri-State area showing Leforse routes between Manhattan, Brooklyn, JFK, LaGuardia, Newark, Teterboro, Westchester, Long Island and Connecticut"></svg>
+      <div class="cmap-tag">Service area. Not live vehicle locations.</div>
+    </div>
+    <div class="cmap-prices">
+      <h3>Flat airport rates</h3>
+      <p class="cmap-small">To or from Manhattan. JFK from anywhere in Brooklyn is the same rate.</p>
+      <table>
+        <thead><tr><th>Airport</th><th class="r">Sedan</th><th class="r">SUV</th></tr></thead>
+        <tbody>
+          <tr><td class="place">JFK</td><td class="r">$175</td><td class="r">$225</td></tr>
+          <tr><td class="place">LaGuardia</td><td class="r">$145</td><td class="r">$195</td></tr>
+          <tr><td class="place">Newark</td><td class="r">$185</td><td class="r">$245</td></tr>
+          <tr><td class="place">Teterboro</td><td class="r" colspan="2">Quoted</td></tr>
+          <tr><td class="place">Westchester, CT, Long Island</td><td class="r" colspan="2">Quoted</td></tr>
+        </tbody>
+      </table>
+      <p class="cmap-small" style="margin:12px 0 0">Tolls, parking and airport fees at cost. Gratuity not included.</p>
+      <div class="cmap-cta">
+        <a class="cmap-btn gold" href="https://book.mylimobiz.com/v4/leforseluxury" target="_blank" rel="noopener">Book online</a>
+        <a class="cmap-btn line" href="tel:8335336773">833-LEFORSE</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cmap-traffic">
+    <p class="cmap-label">Live traffic</p>
+    <h2 class="cmap-h">Check the roads before you fly.</h2>
+    <p class="cmap-lead">Real-time traffic across the city and the airports. Your chauffeur arrives 15 minutes early and texts you when the car is in place.</p>
+    <div class="cmap-frame">
+      <div class="cmap-fallback">Loading live traffic map...</div>
+      <iframe src="https://embed.waze.com/iframe?zoom=11&amp;lat=40.735&amp;lon=-73.92&amp;ct=livemap" title="Live traffic map of New York City from Waze" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <p class="cmap-small" style="margin:10px 0 0">Live traffic data from Waze.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var svg = document.getElementById('cmap-svg');
+  if (!svg) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var W = 800, H = 640, lon0 = -74.36, lon1 = -73.42, lat1 = 41.16, lat0 = 40.54;
+  var small = window.innerWidth < 860;
+  function P(lat, lon) { return [(lon - lon0) / (lon1 - lon0) * W, (lat1 - lat) / (lat1 - lat0) * H]; }
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function line(points, width) {
+    var d = points.map(function (p, i) { var q = P(p[0], p[1]); return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' ');
+    el('path', { d: d, 'class': 'cmap-water', 'stroke-width': width });
+  }
+  line([[40.62,-74.04],[40.70,-74.02],[40.76,-74.01],[40.85,-73.95],[40.95,-73.91],[41.05,-73.88],[41.16,-73.90]], 14);
+  line([[40.70,-74.00],[40.75,-73.96],[40.79,-73.91],[40.80,-73.82],[40.84,-73.76],[40.88,-73.68],[40.94,-73.58],[40.99,-73.48],[41.02,-73.42]], 16);
+  line([[40.58,-74.02],[40.57,-73.95],[40.58,-73.82],[40.60,-73.68],[40.61,-73.55],[40.62,-73.42]], 22);
+  line([[40.64,-74.20],[40.66,-74.12],[40.69,-74.07]], 10);
+
+  var places = {
+    mhtn: { lat: 40.758, lon: -73.985, name: 'Manhattan', hub: true, dx: -112, dy: -8 },
+    bk:   { lat: 40.672, lon: -73.950, name: 'Brooklyn', dx: -88, dy: 22 },
+    jfk:  { lat: 40.641, lon: -73.778, name: 'JFK', sub: 'from $175', dx: 12, dy: 18 },
+    lga:  { lat: 40.777, lon: -73.874, name: 'LaGuardia', sub: 'from $145', dx: 12, dy: -6 },
+    ewr:  { lat: 40.690, lon: -74.174, name: 'Newark', sub: 'from $185', dx: -60, dy: 26 },
+    teb:  { lat: 40.850, lon: -74.061, name: 'Teterboro', sub: 'private jets', dx: -98, dy: -6 },
+    hpn:  { lat: 41.067, lon: -73.708, name: 'Westchester', sub: 'HPN', dx: -120, dy: -14 },
+    stm:  { lat: 41.053, lon: -73.539, name: 'Stamford, CT', dx: -60, dy: -18 },
+    li:   { lat: 40.727, lon: -73.590, name: 'Long Island', dx: -40, dy: 28 }
+  };
+  var routes = [['mhtn','jfk'],['mhtn','lga'],['mhtn','ewr'],['mhtn','teb'],['mhtn','hpn'],['mhtn','stm'],['mhtn','li'],['bk','jfk'],['mhtn','bk'],['bk','ewr']];
+  var routeLayer = el('g', {}), carLayer = el('g', {}), nodeLayer = el('g', {});
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  routes.forEach(function (r, i) {
+    var a = places[r[0]], b = places[r[1]];
+    var pa = P(a.lat, a.lon), pb = P(b.lat, b.lon);
+    var mx = (pa[0] + pb[0]) / 2, my = (pa[1] + pb[1]) / 2;
+    var dx = pb[0] - pa[0], dy = pb[1] - pa[1], len = Math.sqrt(dx * dx + dy * dy);
+    var bend = (i % 2 ? 1 : -1) * len * 0.14;
+    var cx = mx - dy / len * bend, cy = my + dx / len * bend;
+    var d = 'M' + pa[0] + ' ' + pa[1] + ' Q' + cx + ' ' + cy + ' ' + pb[0] + ' ' + pb[1];
+    var back = 'M' + pb[0] + ' ' + pb[1] + ' Q' + cx + ' ' + cy + ' ' + pa[0] + ' ' + pa[1];
+    el('path', { d: d, 'class': 'cmap-route' }, routeLayer);
+    if (reduce) return;
+    [d, back].forEach(function (path, j) {
+      var dur = 5 + (len / 90) + (i % 3);
+      var c = el('circle', { r: 3.4, 'class': 'cmap-car' }, carLayer);
+      el('animateMotion', { dur: dur.toFixed(1) + 's', repeatCount: 'indefinite', path: path, begin: (-(i * 1.3 + j * dur / 2)).toFixed(1) + 's' }, c);
+    });
+  });
+
+  Object.keys(places).forEach(function (k) {
+    var p = places[k], q = P(p.lat, p.lon);
+    var g = el('g', { 'class': 'cmap-node' + (p.hub ? ' hub' : '') }, nodeLayer);
+    el('circle', { cx: q[0], cy: q[1], r: 6, 'class': 'cmap-pulse', style: 'animation-delay:' + (Math.random() * 2.6).toFixed(2) + 's' }, g);
+    el('circle', { cx: q[0], cy: q[1], r: p.hub ? 9 : 7, 'class': 'ring' }, g);
+    el('circle', { cx: q[0], cy: q[1], r: p.hub ? 5 : 3.5, 'class': 'core' }, g);
+    var t = el('text', { x: q[0] + p.dx, y: q[1] + p.dy }, g);
+    t.textContent = p.name;
+    if (p.sub) { var s = el('text', { x: q[0] + p.dx, y: q[1] + p.dy + (small ? 22 : 17), 'class': 'sub' }, g); s.textContent = p.sub; }
+  });
+})();
+</script>
+</section>
+
 <!-- SECTION 5 — FLEET -->
 <section id="fleet">
   <h2 class="section-headline">The Fleet.</h2>
