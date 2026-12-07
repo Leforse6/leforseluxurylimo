@@ -4,7 +4,7 @@ Read this before changing anything in this repo.
 
 ## How the site works
 - Static HTML, no build step. Netlify project "leforseluxurylimo" (site ID d568f2ab-38ec-4e4f-83c0-7e11629b1e8e) auto-deploys every push to `main` in about a minute.
-- Pages: `/` (index.html), `/jfk-car-service/`, `/teterboro-car-service/`, `/airport-chauffeur-service/`, `/corporate-roadshow-transportation/`. Each new page is its own folder with an index.html.
+- Pages: `/` (index.html), `/jfk-car-service/`, `/laguardia-car-service/`, `/newark-airport-car-service/`, `/teterboro-car-service/`, `/airport-chauffeur-service/`, `/corporate-roadshow-transportation/`. Each new page is its own folder with an index.html.
 - New pages: copy an existing service page as the template (head, styles, header, footer, Google tag and conversion script), then change title, meta description, canonical, og/twitter tags, the Service, BreadcrumbList and FAQPage schema, and the body.
 - When a page is added: add it to sitemap.xml, to the footer links on every page, to the bottom link row on the service pages, and link it from the homepage. A page nobody links to gets found slowly.
 - Images live on Cloudinary (res.cloudinary.com/dotg7k9gy). Use Victor's own images already on the site. No stock or made-up AI people.
